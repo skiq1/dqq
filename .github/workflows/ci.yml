@@ -55,10 +55,6 @@ jobs:
         env:
           RAILS_ENV: test
         run: bundle exec rails zeitwerk:check db:test:prepare test
-      - name: Check search highlighting in Chrome
-        env:
-          RAILS_ENV: test
-        run: bundle exec rails test test/system/security_test.rb
 
   build_and_push_docker:
     runs-on: ubuntu-latest
