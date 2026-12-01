@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 ARG RUBY_VERSION=3.4.13
 ARG NODE_VERSION=26
-FROM docker.io/library/node:${NODE_VERSION}-bookworm-slim AS node
-FROM docker.io/library/ruby:${RUBY_VERSION}-slim-trixie AS base
+FROM docker.io/library/node:${NODE_VERSION}-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS node
+FROM docker.io/library/ruby:${RUBY_VERSION}-slim-trixie@sha256:d1495ff8630c2f86d61f9bda1b8951851f90274aa840c7e62e97876f7c4b3130 AS base
 
 WORKDIR /rails
 RUN apt-get update -qq && \

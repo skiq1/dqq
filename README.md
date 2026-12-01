@@ -47,6 +47,23 @@ podczas kompilacji. Narzędzia kompilacji, node_modules i gemy testowe nie trafi
 do obrazu końcowego. Konfigurację produkcyjną dostarcza `docker-compose.yml`.
 PostgreSQL działa jako oddzielna usługa; obraz aplikacji zawiera bibliotekę klienta.
 
+Bazy odświeżono ręcznie 1 grudnia 2026: Ruby `3.4.13-slim-trixie`
+(publikacja 28 listopada) i Node `26-bookworm-slim` (publikacja 1 grudnia).
+Dockerfile przypina ich digesty, aby kolejne kompilacje używały sprawdzonych baz.
+Następne odświeżenie wymaga ręcznej zmiany digestów; samo `--pull` nie zmieni
+przypiętego obrazu. Pakiety systemowe odświeżysz pełną kompilacją:
+
+```sh
+docker build --pull --no-cache -t dqq-app:local .
+```
+
+Pełna kompilacja i test uruchomienia z 1 grudnia przeszły: `/up` zwrócił HTTP 200,
+a biblioteki PostgreSQL, SQLite, Nokogiri i BCrypt działały poprawnie.
+Jednorazowy skan Trivy 0.76.2 z tego dnia wykazał w pakietach systemowych:
+0 CRITICAL, 52 HIGH, 90 MEDIUM, 102 LOW i 10 UNKNOWN. Żadne z tych zgłoszeń
+nie miało dostępnej poprawki w dystrybucji. Dodatkowe zgłoszenie LOW dotyczy
+zapasowego `json` 2.9.1; kontener ładuje poprawiony `json` 3.2.0.
+
 Przed wdrożeniem wykonaj kopię zapasową bazy PostgreSQL i wolumenu storage.
 Po wdrożeniu entrypoint wykonuje `db:prepare`. Aktualizacja zależności nie dodaje
 migracji aplikacji. Push do main po przejściu CI publikuje `skiq/dqq-app:latest`;
