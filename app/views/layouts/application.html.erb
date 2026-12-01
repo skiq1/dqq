@@ -10,13 +10,11 @@
     <%= yield :head %>
 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
-    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true, type: :module %>
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
     <% if Rails.application.config.analytics_url %>
       <script defer src="<%= Rails.application.config.analytics_url %>" data-website-id="<%= Rails.application.config.analytics_token %>"></script>
     <% end %>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
   <style>
         body {

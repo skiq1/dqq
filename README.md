@@ -1,24 +1,17 @@
-# README
+# DQQ – Quick File & Text Sharing
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+DQQ is a lightweight web application for quickly sharing files, text, code snippets, and links between users and devices.
 
-Things you may want to cover:
+The main idea is to make sharing content as simple as possible, without having to log in every time you want to share something.
 
-* Ruby version
+**Live demo:** [dqq.pl](https://dqq.pl)
 
-* System dependencies
+## Features
 
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+- File and text sharing
+- URL shortening with custom short links
+- Creating posts without logging in
+- Public, private, and unlisted posts
+- Optional password protection
+- Configurable post expiration
+- Downloading multiple attachments as a ZIP archive

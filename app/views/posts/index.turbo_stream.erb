@@ -1,7 +1,7 @@
 <%= turbo_stream.append :posts do %>
     <% @posts_by_date.each do |date, posts| %>
       <div class="date-header">
-        <i class="fas fa-calendar-day date-icon"></i>
+        <i class="bi bi-calendar-date date-icon"></i>
         <span><%= date.strftime('%B %d, %Y') %></span>
       </div>
 
@@ -19,6 +19,6 @@
   <% if @posts_by_date.any? && @pagy.next.present? %>
     <%= turbo_frame_tag :pagination,
       loading: :lazy,
-      src: posts_path(format: :turbo_stream, page: @pagy.next, **request.query_parameters.except(:page)) %>
+      src: posts_path(format: :turbo_stream, page: @pagy.next, **request.query_parameters.except("page")) %>
   <% end %>
 <% end %>

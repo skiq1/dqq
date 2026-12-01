@@ -46,3 +46,9 @@
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
+
+# Local editor and agent configuration do not belong in the image.
+/.ruby-lsp
+/.agents
+/.codex
+/.aws
