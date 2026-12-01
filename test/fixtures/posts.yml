@@ -8,7 +8,7 @@ one:
   user_id: 1
 
 two:
-  slug: MyString
+  slug: AnotherPost
   title: MyString
   description: MyText
   status: 0

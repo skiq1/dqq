@@ -1,19 +1,20 @@
 class PostsController < ApplicationController
   require "zip"
 
-  before_action :authenticate_user!, except: [ :index, :show, :new, :create, :handle_slug, :redirect_posts, :download_as_zip, :pin, :unpin, :password_prompt, :verify_password ]
-  before_action :set_post, only: %i[ show handle_slug edit update destroy pin unpin password_prompt verify_password ]
-  before_action :require_permission, only: [ :edit, :update, :destroy ]
+  before_action :authenticate_user!, except: [ :index, :show, :new, :create, :handle_slug, :redirect_posts, :download_as_zip, :password_prompt, :verify_password ]
+  before_action :set_post, only: %i[ show handle_slug edit update destroy pin unpin password_prompt verify_password download_as_zip ]
+  before_action :require_permission, only: [ :edit, :update, :destroy, :pin, :unpin ]
 
-  before_action :check_post_password, only: [ :show, :handle_slug ]
+  before_action :check_post_access, only: [ :handle_slug, :download_as_zip ]
+  before_action :check_post_password, only: [ :show, :handle_slug, :download_as_zip ]
   # GET /posts or /posts.json
   def index
-    @pagy, @posts = pagy_countless(@q.result(distinct: true)
+    @pagy, @posts = pagy(:countless, @q.result(distinct: true)
                           .where(status: "public")
                           .where(redirect_url: [ nil, "" ])
                           .not_expired
                           .order("created_at DESC"),
-                    items: 30)
+                    limit: 30)
     # Group posts by date
     @posts_by_date = @posts.group_by { |post| post.created_at.to_date }
     @post = Post.new
@@ -125,7 +126,7 @@ class PostsController < ApplicationController
 
   # GET /posts/1/download_as_zip
   def download_as_zip
-    post = Post.find(params[:id])
+    post = @post
 
     files = if params[:file_ids].present?
               post.files.select { |f| params[:file_ids].include?(f.id.to_s) }
@@ -190,6 +191,14 @@ class PostsController < ApplicationController
       if current_user != Post.find(params[:id]).user && !current_user.admin?
         redirect_to root_path
         flash[:notice] = "No permission"
+      end
+    end
+
+    def check_post_access
+      if @post.expired?
+        redirect_to root_path, alert: "This post has expired."
+      elsif @post.private_status? && current_user != @post.user
+        redirect_to root_path, notice: "No permission. This post is private."
       end
     end
 

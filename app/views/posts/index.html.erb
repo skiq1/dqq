@@ -21,7 +21,7 @@
     <% if @pinned_posts.any? %>
       <div class="row">
         <h5 class="col-12 mb-4">
-          <i class="fa-solid fa-thumbtack"></i> Pinned Posts
+          <i class="bi bi-pin-angle-fill"></i> Pinned Posts
         </h5>
         <% @pinned_posts.each do |post| %>
           <div class="col-md-4 mb-4 text-break">
@@ -39,7 +39,7 @@
       <% if @posts_by_date.any? %>
         <% @posts_by_date.each do |date, posts| %>
           <div class="date-header">
-            <i class="fas fa-calendar-day date-icon"></i>
+            <i class="bi bi-calendar-date date-icon"></i>
             <span><%= date.strftime('%B %d, %Y') %></span>
           </div>
 
@@ -74,7 +74,7 @@
   <% if @posts_by_date.any? && @pagy.next.present? %>
     <%= turbo_frame_tag :pagination,
       loading: :lazy,
-      src: posts_path(format: :turbo_stream, page: @pagy.next, **request.query_parameters.except(:page)) %>
+      src: posts_path(format: :turbo_stream, page: @pagy.next, **request.query_parameters.except("page")) %>
   <% end %>
 </div>
 
@@ -132,10 +132,22 @@
       }
 
       nodes.forEach(node => {
-        if (!re.test(node.nodeValue)) return;
-        const span = document.createElement('span');
-        span.innerHTML = node.nodeValue.replace(re, '<span class="highlight">$1</span>');
-        node.parentNode.replaceChild(span, node);
+        const text = node.nodeValue;
+        const matches = Array.from(text.matchAll(re));
+        if (matches.length === 0) return;
+
+        const fragment = document.createDocumentFragment();
+        let offset = 0;
+        matches.forEach(match => {
+          fragment.appendChild(document.createTextNode(text.slice(offset, match.index)));
+          const highlight = document.createElement('span');
+          highlight.className = 'highlight';
+          highlight.textContent = match[0];
+          fragment.appendChild(highlight);
+          offset = match.index + match[0].length;
+        });
+        fragment.appendChild(document.createTextNode(text.slice(offset)));
+        node.replaceWith(fragment);
       });
     }
 
